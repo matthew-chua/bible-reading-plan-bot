@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) and fill in. Used by `uv run pywrangler dev`
+# and scripts/local_poll.py.
+TELEGRAM_BOT_TOKEN=123456789:replace-with-botfather-token
+WEBHOOK_SECRET=any-random-string-letters-numbers-dashes

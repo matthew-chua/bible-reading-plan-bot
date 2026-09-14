@@ -1,0 +1,9 @@
+{
+  "name": "tcc-bible-reading-bot",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-09-12",
+  "compatibility_flags": ["python_workers"],
+  "observability": { "enabled": true }
+  // Secrets (set with `uv run pywrangler secret put <NAME>`):
+  //   TELEGRAM_BOT_TOKEN, WEBHOOK_SECRET
+}

@@ -1,0 +1,13 @@
+[project]
+name = "tcc-bible-reading-bot"
+version = "0.1.0"
+description = "Telegram bot for the TCC 2026 Personal Bible Reading Plan"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["workers-py", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

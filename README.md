@@ -1,6 +1,6 @@
-# TCC 2026 Bible Reading Bot
+# TCC Bible Reading Bot
 
-A Telegram bot for the **TCC 2026 Personal Bible Reading Plan (Jul – Dec)**.
+A Telegram bot for the **TCC Personal Bible Reading Plans**: 2026 (Jul – Dec) and 2027 (Jan – Jun).
 Runs for free on Cloudflare Workers (Python).
 
 | Command | What it does |
@@ -14,7 +14,8 @@ The BibleGateway Bot button opens [@biblegatewaybot](https://t.me/biblegatewaybo
 (Bots can't message other bots, so the user has to send it.)
 
 Readings are Mon – Fri. On weekends the bot lists that week's readings so you can catch up.
-The plan covers 29/06 – 30/12/2026. Edit `WEEKS` in [src/schedule.py](src/schedule.py) to change it.
+The plan covers 29/06/2026 – 25/06/2027. Edit `WEEKS` in [src/schedule.py](src/schedule.py) to change it.
+Since the plan spans two years, `/date DD/MM` picks the year that falls inside the plan (or, if both or neither do, the one nearest to today).
 
 ## Project layout
 

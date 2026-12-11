@@ -43,7 +43,7 @@ class Default(WorkerEntrypoint):
             await self.send(chat_id, *reading_message(reading_for(sgt_today())))
         elif command == "/date":
             try:
-                day = parse_ddmm(arg)
+                day = parse_ddmm(arg, sgt_today())
             except DateParseError as err:
                 reply = DATE_FORMAT_PROMPT if err.kind == "format" else invalid_date_text(err.raw)
                 await self.send(chat_id, reply)

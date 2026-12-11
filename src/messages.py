@@ -2,14 +2,14 @@
 
 from html import escape
 
-from schedule import Reading, biblegateway_bot_url, esv_url
+from schedule import PLAN_END, PLAN_START, Reading, biblegateway_bot_url, esv_url
 
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
-PLAN_RANGE = "29/06 – 30/12 (2026)"
+PLAN_RANGE = f"{PLAN_START:%d/%m/%Y} – {PLAN_END:%d/%m/%Y}"
 DATE_EXAMPLE = "<code>/date 16/09</code>"
 
 HELP_TEXT = (
-    "👋 <b>TCC 2026 Bible Reading Plan (Jul – Dec)</b>\n\n"
+    "👋 <b>TCC Bible Reading Plan (Jul 2026 – Jun 2027)</b>\n\n"
     "Commands:\n"
     "• /today: today's reading (Singapore time)\n"
     f"• <code>/date DD/MM</code>: reading for a specific date, e.g. {DATE_EXAMPLE}\n"
@@ -51,6 +51,7 @@ def reading_message(reading: Reading) -> tuple[str, dict | None]:
             f"• {WEEKDAYS[i]}: <b>{escape(ref)}</b> ({_a(esv_url(ref), 'ESV.org')} · "
             f"{_a(biblegateway_bot_url(ref), 'BibleGateway Bot')})"
             for i, ref in enumerate(reading.week_readings)
+            if ref
         ]
         text = f"{title}\n\nNo new reading today, time to catch up! This week's readings:\n" + "\n".join(lines)
         return text, None

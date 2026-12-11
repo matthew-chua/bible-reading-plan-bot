@@ -1,7 +1,7 @@
 [project]
 name = "tcc-bible-reading-bot"
 version = "0.1.0"
-description = "Telegram bot for the TCC 2026 Personal Bible Reading Plan"
+description = "Telegram bot for the TCC Personal Bible Reading Plan (Jul 2026 – Jun 2027)"
 requires-python = ">=3.12"
 dependencies = []
 

@@ -37,7 +37,23 @@ def test_weekend_message_lists_week():
     assert text.count("t.me/biblegatewaybot") == 5
 
 
+def test_new_year_weekend_message_skips_free_day():
+    text, markup = reading_message(reading_for(date(2027, 1, 2)))
+    assert markup is None
+    assert "Week 0" in text
+    assert "Wed: <b>Song of Solomon 8; Hebrews 1</b>" in text and "Fri: <b>Genesis 1-2</b>" in text
+    assert "Thu:" not in text
+    assert text.count("t.me/biblegatewaybot") == 4
+
+
+def test_2027_weekday_message():
+    text, _ = reading_message(reading_for(date(2027, 4, 15)))
+    assert "Thu 15 Apr 2027" in text and "Week 15" in text
+    assert "<b>Leviticus 27; Proverbs 5</b>" in text
+
+
 def test_out_of_range_message():
     text, markup = reading_message(reading_for(date(2026, 12, 31)))
     assert markup is None
     assert "No reading is scheduled" in text and "Week" not in text
+    assert "29/06/2026 – 25/06/2027" in text
